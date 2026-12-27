@@ -800,7 +800,7 @@ caja().then(d=>{const q=d.transaction('m').objectStore('m').get('c');q.onsuccess
 if(location.hash==='#musica'){const l=document.createElement('label');l.id='mia';l.innerHTML='<span>Elegir mi canción</span><input type="file" accept=".mp3,.m4a,audio/*">';document.body.append(l);
   l.lastChild.onchange=async e=>{const f=e.target.files[0];if(!f)return;const b=await f.arrayBuffer();pone(new Blob([b],{type:f.type||'audio/mpeg'}));l.firstChild.textContent='Lista: '+f.name.slice(0,26);caja().then(d=>d.transaction('m','readwrite').objectStore('m').put(b,'c')).catch(()=>{})}} // queda guardada solo en ese celular
 // en la página publicada la canción sale del audio oficial en YouTube, con su reproductor a la vista
-const VID='odeHP8N4LKc';let yt=null,ytE=-1,esp=0,salt=0,fallo=0;
+const VID='';let yt=null,ytE=-1,esp=0,salt=0,fallo=0;
 const quita=()=>{yt=null;fallo=1;document.body.classList.remove('con-yt');if($('yt'))$('yt').remove();if(on)au.play().catch(()=>{})};
 function cargaYT(){if(!VID||mia||location.hash==='#musica')return;const c=document.createElement('div');c.id='yt';c.innerHTML='<div id="ytp"></div>';document.body.append(c);document.body.classList.add('con-yt');
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=quita;window.onYouTubeIframeAPIReady=()=>new YT.Player('ytp',{width:200,height:200,videoId:VID,playerVars:{playsinline:1,controls:1,rel:0,fs:0},events:{onReady:e=>{if(!fallo){yt=e.target;if(on)yt.playVideo()}},onError:quita,
